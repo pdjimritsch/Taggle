@@ -1,0 +1,112 @@
+@use '@angular/material' as mat;
+@include mat.elevation-classes();
+@include mat.app-background();
+
+button {
+  background-color: bisque;
+  color: blue;;
+  border-radius: 2px;
+  border-style: double;
+}
+
+button > i {
+  background-color: bisque;
+  color: blue;
+}
+
+.card {
+  border-style: ridge;
+  border-width: 3px;
+}
+
+/* Mat-Card presentation */
+img.card-image {
+  border-style: ridge;
+  border-width: 3px;
+  max-height: 40%;
+  max-width: 40%;
+  object-fit: contain;
+  opacity: 1;
+}
+
+.draggable {
+  cursor:move;
+  cursor: grab;
+  pointer-events: visible;
+}
+
+.card-content, .mat-mdc-card-content {
+  display:block;
+  background-color: lightpink;
+}
+
+.mat-card-currency::before {
+  content: 'AUD ';
+}
+
+.card-currency {
+  color: blue;
+  text-decoration-color: blue;
+  text-rendering: optimizeSpeed;
+}
+
+.card-notification {
+  align-items: center;
+  align-content: center;
+  border-style: ridge;
+  display: inline-block;
+  max-height: 50px;
+  max-width: 80%;
+}
+
+.responsive-grid {
+  align-content: flex-start;
+  align-items: flex-start;
+  display: grid;
+  grid-row-start:auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  min-height: 100%;
+  min-width: 100%;
+}
+
+.content {
+  padding: 16px;
+}
+
+.content > mat-card {
+  width: 200px;
+}
+
+.elevation {
+  @include mat.elevation-transition();
+  @include mat.elevation(2);
+  &:active {
+    @include mat.elevation(8);
+  }
+}
+
+.light-blue {
+  background-color: lightblue;
+}
+
+.responsive-grid {
+  align-items: start;
+  display: grid;
+  grid-template-columns: repeat(4, fr);
+  gap: 20px;
+  min-height: 100%;
+  min-width: 100%;
+}
+
+.unavailable-ratings {
+  color: red;
+  text-decoration: wavy;
+  font-weight: bolder;
+}
+
+.unavailable-stock {
+  color: blue;
+  text-decoration: wavy;
+  font-weight: bolder;
+}

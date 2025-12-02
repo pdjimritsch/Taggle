@@ -1,0 +1,30 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DataGrid_PullToRefresh.MainPage"
+             xmlns:dxg="clr-namespace:DevExpress.Maui.DataGrid;assembly=DevExpress.Maui.DataGrid"
+             xmlns:local="clr-namespace:Taggle.Systems">
+    <ContentPage.BindingContext>
+        <local:ViewModel/>
+    </ContentPage.BindingContext>
+    <dxg:DataGridView ItemsSource="{Binding Collection}" IsReadOnly="True"
+                      IsPullToRefreshEnabled="true" 
+                      PullToRefreshCommand="{Binding UpdateCommand}" 
+                      IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}">
+        <dxg:DataGridView.Columns>
+            <dxg:TemplateColumn FieldName="HydroMetrics">
+                <dxg:TemplateColumn.DisplayTemplate>
+                    <DataTemplate>
+                        <Grid BindingContext="{Binding Source}" VerticalOptions="Center" Padding="10,0,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Label Text="{Binding Item.MeterSerial}" FontSize="12" FontAttributes="Bold"/>
+                            <Label Text="{Binding Item.Reading}" FontSize="18" FontAttributes="Bold"/>
+                            <Label Text="{Binding Item.RecordedDate}" FontSize="18" FontAttributes="Bold"/>
+                        </Grid>
+                    </DataTemplate>
+                </dxg:TemplateColumn.DisplayTemplate>
+            </dxg:TemplateColumn>
+        </dxg:DataGridView.Columns>
+    </dxg:DataGridView>
+</ContentPage>

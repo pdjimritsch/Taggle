@@ -1,0 +1,44 @@
+@defer (hydrate on viewport) {
+<div class="container responsive-grid light-blue">
+  @let incr = -1;
+  @let sequence = DataSource;
+  @for (content of sequence; track content) {
+    @let caption = content.MeterSerial ?? '';
+    @let metric = content.CurrentReading;
+    @let metricDate = content.ReadingDate;
+    <div>
+      <div fxFlex="100%">
+        <mat-card fxFlex="stretch" class="card" appearance="outlined" [style.class]="'mat-elevation-4'" [style.width]="'100%'" [tabIndex]="++incr">
+          <div [style.class]="'d-flex'">
+            <div [style.class]="'d-flex d-flex-row p-4'">
+                <div [style.class]="'d-flex d-flex-column p-6 justify-content-center'">
+                  Serial: {{FormatCaption(caption, "MeterSerial")}}
+                </div>
+            </div>
+            <div [style.class]="'d-flex d-flex-row p-8'">
+              <div [style.class]="'d-flex'">
+                <div [style.class]="'d-flex d-flex-column p-6 justify-content-center'">
+                  Rating: {{metric}} KiloLitres
+                </div>
+                <div [style.class]="'d-flex d-flex-column p-6 justify-content-center'">
+                  <span class="card-currency">
+                    Recorded date: {{ metricDate | date: 'dd/MM/yyyy HH:mm:ss'}}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <mat-card-content>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  } @empty {
+    <div [style.class]="'d-flex'">
+      <div [style.class]="'d-flex d-flex-row p-12'">
+        <app-notification #notification class="card-notification" [paragraph]="'Stock is currently replenished for display.'"></app-notification>
+      </div>
+    </div>
+  }
+</div>
+}
